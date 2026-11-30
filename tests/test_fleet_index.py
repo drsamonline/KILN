@@ -145,14 +145,27 @@ window.addEventListener("load", function () {
     document.querySelector("#backup").click();
     out.push("saltInBackup=" + ((captured || "").indexOf("\\"kiln:sealed-log:salt\\"") >= 0));
     localStorage.clear();
+    var t0 = Date.now();
     restore(new File([captured], "b.json", {type: "application/json"}));
     out.push("restoreCalled=true");
-    setTimeout(function () {
-      out.push("blobBack=" + (localStorage.getItem("kiln:sealed-log") !== null));
-      out.push("saltBack=" + (localStorage.getItem("kiln:sealed-log:salt") === "c2FsdA=="));
-      out.push("plainBack=" + (localStorage.getItem("kiln:journal") !== null));
-      document.title = "DBG|" + out.join("|");
-    }, 900);
+    // POLL, do not sleep a fixed 900 ms. The restore is asynchronous and the
+    // fixed timer was a race: on the py3.12 runner of 2026-11-29T13:29Z it fired
+    // before the restore had written anything, so all three reads said false and
+    // the job went red on one Python of five (run 46267746292). The deadline is
+    // still bounded, and `waited=` is in the title so a future failure says HOW
+    // long it waited instead of only that it was too short.
+    (function poll() {
+      var done = localStorage.getItem("kiln:sealed-log") !== null &&
+                 localStorage.getItem("kiln:journal") !== null;
+      if (done || Date.now() - t0 > 8000) {
+        out.push("blobBack=" + (localStorage.getItem("kiln:sealed-log") !== null));
+        out.push("saltBack=" + (localStorage.getItem("kiln:sealed-log:salt") === "c2FsdA=="));
+        out.push("plainBack=" + (localStorage.getItem("kiln:journal") !== null));
+        document.title = "DBG|" + out.join("|") + "|waited=" + (Date.now() - t0) + "ms";
+        return;
+      }
+      setTimeout(poll, 50);
+    })();
   }, 350);
 });
 </script>"""
