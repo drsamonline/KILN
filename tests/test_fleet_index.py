@@ -147,12 +147,22 @@ window.addEventListener("load", function () {
     localStorage.clear();
     restore(new File([captured], "b.json", {type: "application/json"}));
     out.push("restoreCalled=true");
-    setTimeout(function () {
+    // A fixed 900ms wait is a race, not a measurement: restore() writes the three
+    // keys from an async callback, and on a loaded CI runner it had not finished by
+    // then (2026-12-01 run 46763454358, py 3.12 and 3.9: blobBack=false while
+    // saltInBackup=true). Poll for the restore to land, up to 8s of virtual time,
+    // and put the time it actually took in the title so a slow restore is visible
+    // instead of being reported as a missing key.
+    var waited = 0;
+    (function poll() {
+      waited += 100;
+      var done = localStorage.getItem("kiln:sealed-log") !== null;
+      if (!done && waited < 8000) { setTimeout(poll, 100); return; }
       out.push("blobBack=" + (localStorage.getItem("kiln:sealed-log") !== null));
       out.push("saltBack=" + (localStorage.getItem("kiln:sealed-log:salt") === "c2FsdA=="));
       out.push("plainBack=" + (localStorage.getItem("kiln:journal") !== null));
-      document.title = "DBG|" + out.join("|");
-    }, 900);
+      document.title = "DBG|" + out.join("|") + "|waited=" + waited;
+    })();
   }, 350);
 });
 </script>"""
