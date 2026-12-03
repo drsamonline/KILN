@@ -2,6 +2,12 @@
 
 # KILN
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="KILN — Spec in. Finished app out. A deterministic compiler for offline single-file apps — no model, no network, no dependencies." width="100%">
+</p>
+<!-- visual:end -->
+
 **Spec in. Finished app out.**
 
 A deterministic compiler that turns a small specification into a complete, working,
