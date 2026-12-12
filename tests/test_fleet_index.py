@@ -124,6 +124,17 @@ class TestBackup(unittest.TestCase):
             self.skipTest("chromium is not on PATH")
 
     def test_the_salt_survives_a_backup_and_a_restore(self):
+        """Backup through the button, restore through the logic behind it.
+
+        This used to hand the page a `File` and poll for real asynchronous I/O to
+        land. Under `--virtual-time-budget` a page waiting on a timer burns the
+        whole 8-second deadline in a few real milliseconds, so the assertion ran
+        before `FileReader` had read anything and the job went red on all five
+        Pythons: `blobBack=false|saltBack=false|plainBack=false|waited=8050ms`
+        (run 48874636378). The restore is now `restoreFromText`, callable
+        synchronously, and `restore(file)` is the file dialog in front of it — so
+        the same behaviour is asserted with no race left in it.
+        """
         probe = """
 <script>
 window.addEventListener("load", function () {
@@ -145,27 +156,14 @@ window.addEventListener("load", function () {
     document.querySelector("#backup").click();
     out.push("saltInBackup=" + ((captured || "").indexOf("\\"kiln:sealed-log:salt\\"") >= 0));
     localStorage.clear();
-    var t0 = Date.now();
-    restore(new File([captured], "b.json", {type: "application/json"}));
-    out.push("restoreCalled=true");
-    // POLL, do not sleep a fixed 900 ms. The restore is asynchronous and the
-    // fixed timer was a race: on the py3.12 runner of 2026-11-29T13:29Z it fired
-    // before the restore had written anything, so all three reads said false and
-    // the job went red on one Python of five (run 46267746292). The deadline is
-    // still bounded, and `waited=` is in the title so a future failure says HOW
-    // long it waited instead of only that it was too short.
-    (function poll() {
-      var done = localStorage.getItem("kiln:sealed-log") !== null &&
-                 localStorage.getItem("kiln:journal") !== null;
-      if (done || Date.now() - t0 > 8000) {
-        out.push("blobBack=" + (localStorage.getItem("kiln:sealed-log") !== null));
-        out.push("saltBack=" + (localStorage.getItem("kiln:sealed-log:salt") === "c2FsdA=="));
-        out.push("plainBack=" + (localStorage.getItem("kiln:journal") !== null));
-        document.title = "DBG|" + out.join("|") + "|waited=" + (Date.now() - t0) + "ms";
-        return;
-      }
-      setTimeout(poll, 50);
-    })();
+    out.push("restoreIsSynchronous=" + (typeof restoreFromText === "function"));
+    out.push("restoreCalled=" + restoreFromText(captured));
+    out.push("blobBack=" + (localStorage.getItem("kiln:sealed-log") !== null));
+    out.push("saltBack=" + (localStorage.getItem("kiln:sealed-log:salt") === "c2FsdA=="));
+    out.push("plainBack=" + (localStorage.getItem("kiln:journal") !== null));
+    out.push("junkRefused=" + (restoreFromText("not json") === false));
+    out.push("junkRestoredNothing=" + (localStorage.getItem("kiln:sealed-log") !== null));
+    document.title = "DBG|" + out.join("|");
   }, 350);
 });
 </script>"""
@@ -178,8 +176,16 @@ window.addEventListener("load", function () {
         title = re.search(r"<title>([^<]*)</title>", r.stdout)
         self.assertIsNotNone(title, r.stderr[:200])
         got = title.group(1)
-        for want in ("saltInBackup=true", "blobBack=true", "saltBack=true", "plainBack=true"):
+        for want in ("saltInBackup=true", "restoreIsSynchronous=true", "restoreCalled=true",
+                     "blobBack=true", "saltBack=true", "plainBack=true",
+                     "junkRefused=true", "junkRestoredNothing=true"):
             self.assertIn(want, got, got)
+
+    def test_the_file_input_is_still_wired_to_restore(self):
+        """The synchronous path must not have orphaned the dialog in front of it."""
+        self.assertIn('el("file").onchange', self.html)
+        self.assertIn("restore(e.target.files[0])", self.html)
+        self.assertIn("fr.onload = () => restoreFromText(", self.html)
 
 
 class TestGuard(unittest.TestCase):

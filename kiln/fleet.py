@@ -197,11 +197,17 @@ function backup() {{
     " apps that hold data (" + keys + " storage keys, salt included).</span>";
 }}
 
-function restore(file) {{
-  const fr = new FileReader();
-  fr.onload = () => {{
+/* restoreFromText is the whole restore, and restore(file) is only the file dialog in
+   front of it. It was one function until 2026-12-12: the logic lived inside
+   FileReader.onload, so the only way to test it was to hand the page a File and wait
+   for real asynchronous I/O — and under `--virtual-time-budget` a page waiting on a
+   timer burns 8 virtual seconds in a few real milliseconds, so the assertion ran
+   before the read landed and the job went red on all five Pythons with
+   `blobBack=false ... waited=8050ms`. Split, the logic is callable synchronously and
+   the flake has nowhere left to happen. */
+function restoreFromText(text) {{
     try {{
-      const doc = JSON.parse(fr.result);
+      const doc = JSON.parse(text);
       if (!doc || !doc.apps) throw new Error("not a fleet backup");
       let n = 0, keys = 0;
       Object.keys(doc.apps).forEach((id) => {{
@@ -222,10 +228,16 @@ function restore(file) {{
       el("status").innerHTML = '<span class="ok">Restored ' + n + " apps (" + keys +
         " storage keys). A locked app still asks for its passphrase.</span>";
       if (pick.current) pick(pick.current.id);
+      return true;
     }} catch (e) {{
       el("status").innerHTML = '<span class="bad">' + e.message + "</span>";
+      return false;
     }}
-  }};
+}}
+
+function restore(file) {{
+  const fr = new FileReader();
+  fr.onload = () => restoreFromText(String(fr.result));
   fr.readAsText(file);
 }}
 
