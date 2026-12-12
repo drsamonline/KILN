@@ -4,7 +4,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="KILN: spec in, finished app out. A deterministic compiler for offline single-file apps with no model, no network and no dependencies." width="100%">
+  <img src="assets/readme/card.svg" alt="KILN — Spec in. Finished app out. A deterministic compiler for offline single-file apps — no model, no network, no dependencies." width="100%">
 </p>
 <!-- visual:end -->
 
