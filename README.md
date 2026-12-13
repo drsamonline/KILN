@@ -3,8 +3,13 @@
 # KILN
 
 <!-- visual:start -->
+<!-- The alt text below is prose, and this repository's own prose guard (C22,
+     tests/test_prose.py) forbids an em dash anywhere in README.md, comments
+     included. The older card wording used one, was written back twice on
+     2026-12-12 (10:41Z and 20:01Z), and each time the kiln job went red on all
+     five Pythons. Keep this wording, and keep the dash out of the comments. -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="KILN — Spec in. Finished app out. A deterministic compiler for offline single-file apps — no model, no network, no dependencies." width="100%">
+  <img src="assets/readme/card.svg" alt="KILN: spec in, finished app out. A deterministic compiler for offline single-file apps with no model, no network and no dependencies." width="100%">
 </p>
 <!-- visual:end -->
 
