@@ -34,6 +34,9 @@ jobs:
           node-version: "20"
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: The capability-gated runtime (P3-01)
+        run: node templates/app/runtime/kiln-runtime.test.js
       - name: One-command pipeline
         run: python3 -m kiln pipeline "a tea log with tags and search" -o /tmp/pipe --zip
       - name: Adopt a sloppy model reply
