@@ -1,0 +1,250 @@
+{
+  "$comment": "Every binary asset needs an entry. See drsamonline/gate-kit's assets gate.",
+  "assets": [
+    {
+      "path": "assets/readme/card.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "assets/screenshot-app.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "assets/screenshot-studio.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/assets/upi-qr.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/budget.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/calculator.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/calendar.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/checklist.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/comparison-of-records.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/comparison.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/converter.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/crud-list.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/dashboard.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/decision-log.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/formula-app.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/gallery.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/grid.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/inventory.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/invoice.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/journal.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/kanban.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/log.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/master-detail.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/playlist.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/quiz.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/register.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/report.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/scheduler.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/search-directory.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/splitter.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/timeline.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/tracker.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/voting.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "docs/gallery/wizard.png",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    },
+    {
+      "path": "icon.svg",
+      "source": "own",
+      "licence": "own",
+      "author": "Dr Sohil Momin",
+      "note": "an icon, badge or card drawn for this project"
+    }
+  ]
+}

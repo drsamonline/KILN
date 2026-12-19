@@ -45,11 +45,28 @@ def _summary(body: str) -> str:
     return ""
 
 
+BLOB = "https://github.com/drsamonline/KILN/blob/main/"
+
+
+def _link(match: "re.Match[str]") -> str:
+    """A link in the changelog, pointed somewhere that exists.
+
+    The source is a Markdown file and its links are relative to the repository root, so
+    `[the specs](docs/FLEET-SPECS.md)` became `<a href="docs/FLEET-SPECS.md">` in a page that sits in
+    `docs/` — a dead link on every generated changelog. Relative targets now point at the
+    repository copy; absolute ones are left alone.
+    """
+    text, target = match.group(1), match.group(2)
+    if re.match(r"^(?:[a-z][a-z0-9+.-]*:|#|/)", target):
+        return f'<a href="{target}">{text}</a>'
+    return f'<a href="{BLOB}{target.lstrip("./")}">{text}</a>'
+
+
 def _inline(s: str) -> str:
     s = html.escape(s, quote=False)
     s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
-    s = re.sub(r"(?<!\[)\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"(?<!\[)\[([^\]]+)\]\(([^)]+)\)", _link, s)
     return s
 
 

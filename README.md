@@ -293,3 +293,13 @@ PolyForm Noncommercial 1.0.0 · © 2026 Dr Sohil Momin
 
 </sub>
 </div>
+
+## Tests
+
+```
+python3 -m pytest tests -q
+600 passed
+```
+
+Two of the tests fail when a committed page is stale. `docs/changelog.html` and `demo.html`
+are generated, so a generator that is not re-run leaves the page behind the code.
