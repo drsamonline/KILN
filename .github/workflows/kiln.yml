@@ -172,8 +172,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Install pytest, which the suite needs and nothing else
-        run: python3 -m pip install --quiet pytest
+      # pytest runs the suite and pyyaml is what five of its tests need: without it
+      # tests/test_workflow.py skips those five and the suite prints 595 passed, while
+      # the README states the 600 the suite has with it installed - so gate-kit's
+      # `claims` check read 595 against 600 and the job went red on every push
+      # (run 51710065320, 2026-12-25). Measured both ways before the change:
+      # with pyyaml 600 passed, 32 subtests passed; without it 595 passed, 5 skipped.
+      - name: Install the runner the suite needs (pytest) and pyyaml, which five tests need
+        run: python3 -m pip install --quiet pytest pyyaml
       - name: The five checks, pinned to gate-kit's canonical commit
         run: |
           git clone --quiet https://github.com/drsamonline/gate-kit /tmp/gate-kit
