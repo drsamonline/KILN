@@ -301,5 +301,8 @@ python3 -m pytest tests -q
 600 passed
 ```
 
+**600 passed with `pyyaml` installed; 595 passed, 5 skipped without it.** The five are in
+`tests/test_workflow.py` and skip themselves when pyyaml is absent, because they parse a workflow file.
+
 Two of the tests fail when a committed page is stale. `docs/changelog.html` and `demo.html`
 are generated, so a generator that is not re-run leaves the page behind the code.
