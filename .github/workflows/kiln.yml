@@ -174,6 +174,8 @@ jobs:
           node-version: "20"
       - name: Install pytest, which the suite needs and nothing else
         run: python3 -m pip install --quiet pytest
+      - name: Every file the page loads is in the worker's cache list
+        run: node tools/check-sw.mjs
       - name: The five checks, pinned to gate-kit's canonical commit
         run: |
           git clone --quiet https://github.com/drsamonline/gate-kit /tmp/gate-kit
